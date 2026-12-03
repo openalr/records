@@ -1,0 +1,355 @@
+{
+  "as_of": "2026-12-02T00:00:00Z",
+  "corpus": {
+    "efforts": [
+      {
+        "project": "openalr-rc-0.1c",
+        "role": "core"
+      },
+      {
+        "project": "openalr-rc-0.1d",
+        "role": "core"
+      },
+      {
+        "project": "openalr-rc-0.1e",
+        "role": "core"
+      },
+      {
+        "project": "openalr-rc-0.1f",
+        "role": "core"
+      },
+      {
+        "project": "openalr-0.1.0",
+        "role": "core"
+      },
+      {
+        "project": "openalr-emitter-repo",
+        "role": "core"
+      },
+      {
+        "project": "openalr-demo-export",
+        "role": "core"
+      },
+      {
+        "project": "openalr-rc-0.1b",
+        "role": "supporting"
+      },
+      {
+        "project": "openalr-rc-0.1a",
+        "role": "supporting"
+      }
+    ],
+    "sha256": "698d519a3e5c95cec63b7a615b61e4cf2e76741f0783725cf1f109fded5aaf05"
+  },
+  "disclosures": {
+    "defaulted_fields": {},
+    "plan_branches_unreachable": {
+      "dropped_tasks": 0,
+      "note": "a superseded plan task always gets a replacement, and a completed one keeps its acceptance under the replacement, so a plan task drop and a withdrawn acceptance cannot arise from the ledger today; the exporter keeps both branches fail-closed (a drop needs its reason, a withdrawal is emitted only when the completion was not kept) and counts what this run emitted",
+      "withdrawn_acceptances": 0
+    },
+    "plan_changes_unexplained": 0,
+    "plan_first_baseline_re_estimate": 124,
+    "raw_facts_omitted": {
+      "attempt": 0,
+      "turn_index": 8
+    },
+    "repeatability_limits": [
+      {
+        "id": "G",
+        "limit": "a reattribution deletes the from-row of alr_tags, so a re-run at old watermarks cannot reproduce output derived from a row deleted since; check then reports the difference (an append-only alr_tags with a tombstone is a later trust-layer item)"
+      },
+      {
+        "id": "AS",
+        "limit": "as_of cuts records (by emitted_at), plans and acceptances; grades, costs, tags and session events run to the watermarks, so an export as of T can carry later facts about records at or before T (a late tag re-attributes spend at or before T)"
+      },
+      {
+        "id": "O1",
+        "limit": "serial_aliases is read through the shared resolver, which takes no watermark: its max(rowid) at the snapshot is recorded in observations, not used as a bound; an alias added later can change how an effort tag resolves, and check reports a mark that moved"
+      },
+      {
+        "id": "AT",
+        "limit": "an acceptance's accepted_at is when it took effect (the land of the block that accepted it, or the time its evidence proves) when the ledger records one; an acceptance with no effective time (every phase accepted before acceptance times were recorded, and a later one recorded without evidence) is dated by its recording, which can be later than the work was accepted"
+      },
+      {
+        "id": "AE",
+        "limit": "an acceptance is cut at the as_of by its effective time when the ledger records one (else by its recording), so an acceptance recorded after a run, with an effective time at or before its as_of, enters a re-run at the same as_of; plans stay cut by their recording"
+      },
+      {
+        "id": "T",
+        "limit": "public_time day-ordinal: every timestamp is its UTC day plus the 1-based rank of its true instant among that day's distinct instants across the whole export (equal instants share a rank); an instant exactly at 00:00:00Z keeps the value YYYY-MM-DDT00:00:00Z with no fraction; compare as instants, never as strings; so order is kept and clock time is not; consumers must not derive time of day or durations from timestamps (wall_ms carries duration); a later run may re-rank a past day when rows of that day arrive late"
+      }
+    ]
+  },
+  "exporter_version": "0.9.0",
+  "files": {
+    "acceptances.jsonl": {
+      "lines": 77,
+      "sha256": "285baeca581b0808eca1a02c667be1a12071ab256cbb0511ac7ba92a34444f2c"
+    },
+    "alr-projects.csv": {
+      "lines": 9,
+      "sha256": "2443a4f37e04008578d4cbad8380fc6b3afbea3a4ec5edf99ee31a53028c0e0e"
+    },
+    "costs.jsonl": {
+      "lines": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "grades.jsonl": {
+      "lines": 975,
+      "sha256": "6efb463795ee459a317c5c7b862188edec9d0f169776fd5468ae180b7759eaae"
+    },
+    "plans.jsonl": {
+      "lines": 101,
+      "sha256": "2bd53feb1407913095293c590395116bfd4fbe4fc6419bd4d0a3f566205354bf"
+    },
+    "records.jsonl": {
+      "lines": 9093,
+      "sha256": "d221acce8e00a660c644aafe1dde0d5961d41ad8edb40e7bd4ec2d91e3ab5e3a"
+    },
+    "sessions.jsonl": {
+      "lines": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tags.jsonl": {
+      "lines": 366,
+      "sha256": "f7d3f5a7742c9177e8bd6b9abd8b4a237e64e9f54e02a40cda115a64a95b6a80"
+    }
+  },
+  "key_id": "491e44f2c0dbda4a",
+  "manifest": "openalr-fabric-export-manifest/0",
+  "mode": "public",
+  "observations": {
+    "serial_aliases": 106
+  },
+  "projects": {
+    "openalr-0.1.0": {
+      "acceptances": 39,
+      "first_issued_at": "2026-11-20T00:00:00.000048Z",
+      "plan_versions": {
+        "api-equivalent": 24,
+        "metered": 23
+      },
+      "plans": 47,
+      "records": 2593,
+      "role": "core",
+      "spend": {
+        "api-equivalent": 1613.005772,
+        "metered": 5.704323
+      },
+      "undated_tasks": {
+        "api-equivalent": 0,
+        "metered": 0
+      }
+    },
+    "openalr-demo-export": {
+      "acceptances": 6,
+      "first_issued_at": "2026-10-23T00:00:00.000061Z",
+      "plan_versions": {
+        "api-equivalent": 2,
+        "metered": 2
+      },
+      "plans": 4,
+      "records": 535,
+      "role": "core",
+      "spend": {
+        "api-equivalent": 243.706539,
+        "metered": 1.033241
+      },
+      "undated_tasks": {
+        "api-equivalent": 0,
+        "metered": 0
+      }
+    },
+    "openalr-emitter-repo": {
+      "acceptances": 7,
+      "first_issued_at": "2026-10-21T00:00:00.000025Z",
+      "plan_versions": {
+        "api-equivalent": 3,
+        "metered": 4
+      },
+      "plans": 7,
+      "records": 1633,
+      "role": "core",
+      "spend": {
+        "api-equivalent": 812.199779,
+        "metered": 13.999424
+      },
+      "undated_tasks": {
+        "api-equivalent": 0,
+        "metered": 0
+      }
+    },
+    "openalr-rc-0.1a": {
+      "acceptances": 8,
+      "first_issued_at": "2026-10-12T00:00:00.000005Z",
+      "note": "planned before dated PV existed (2026-11-03); PV and SPI are unavailable where a task is undated",
+      "plan_versions": {
+        "api-equivalent": 1,
+        "metered": 3
+      },
+      "plans": 4,
+      "records": 457,
+      "role": "supporting",
+      "spend": {
+        "api-equivalent": 235.276332,
+        "metered": 0.0
+      },
+      "undated_tasks": {
+        "api-equivalent": 8,
+        "metered": 8
+      }
+    },
+    "openalr-rc-0.1b": {
+      "acceptances": 0,
+      "first_issued_at": "2026-10-18T00:00:00.000022Z",
+      "note": "planned before dated PV existed (2026-11-03); PV and SPI are unavailable where a task is undated",
+      "plan_versions": {
+        "api-equivalent": 2,
+        "metered": 3
+      },
+      "plans": 5,
+      "records": 147,
+      "role": "supporting",
+      "spend": {
+        "api-equivalent": 79.322998,
+        "metered": 23.183852
+      },
+      "undated_tasks": {
+        "api-equivalent": 7,
+        "metered": 7
+      }
+    },
+    "openalr-rc-0.1c": {
+      "acceptances": 4,
+      "first_issued_at": "2026-10-22T00:00:00.000017Z",
+      "plan_versions": {
+        "api-equivalent": 5,
+        "metered": 4
+      },
+      "plans": 9,
+      "records": 480,
+      "role": "core",
+      "spend": {
+        "api-equivalent": 128.870365,
+        "metered": 47.536149
+      },
+      "undated_tasks": {
+        "api-equivalent": 0,
+        "metered": 0
+      }
+    },
+    "openalr-rc-0.1d": {
+      "acceptances": 3,
+      "first_issued_at": "2026-10-22T00:00:00.000020Z",
+      "plan_versions": {
+        "api-equivalent": 5,
+        "metered": 4
+      },
+      "plans": 9,
+      "records": 1277,
+      "role": "core",
+      "spend": {
+        "api-equivalent": 578.740983,
+        "metered": 0.0
+      },
+      "undated_tasks": {
+        "api-equivalent": 0,
+        "metered": 0
+      }
+    },
+    "openalr-rc-0.1e": {
+      "acceptances": 5,
+      "first_issued_at": "2026-10-22T00:00:00.000023Z",
+      "plan_versions": {
+        "api-equivalent": 3,
+        "metered": 3
+      },
+      "plans": 6,
+      "records": 1317,
+      "role": "core",
+      "spend": {
+        "api-equivalent": 572.914847,
+        "metered": 15.097212
+      },
+      "undated_tasks": {
+        "api-equivalent": 0,
+        "metered": 0
+      }
+    },
+    "openalr-rc-0.1f": {
+      "acceptances": 5,
+      "first_issued_at": "2026-10-22T00:00:00.000026Z",
+      "plan_versions": {
+        "api-equivalent": 5,
+        "metered": 5
+      },
+      "plans": 10,
+      "records": 654,
+      "role": "core",
+      "spend": {
+        "api-equivalent": 295.098798,
+        "metered": 6.267418
+      },
+      "undated_tasks": {
+        "api-equivalent": 0,
+        "metered": 0
+      }
+    }
+  },
+  "public_time": "day-ordinal",
+  "spec": {
+    "schema_ids": [
+      "alr-acceptance/0.1",
+      "alr-cost/0.1",
+      "alr-grade/0.1",
+      "alr-plan/0.1",
+      "alr-session/0.1",
+      "alr-tag/0.1",
+      "alr/0.1"
+    ],
+    "schemas": {
+      "alr-0.1.schema.json": "9b44ceb22e5c993b148f1f1ec01dd2afc33f779c4269d9e5aa436654ac31ab2c",
+      "alr-acceptance-0.1.schema.json": "7027caae659d104cc220b757aca8ef5916dce1a50342b91130999e4d9b7ceaad",
+      "alr-cost-0.1.schema.json": "bbf42a55ab495c86d323a4d1ec9ffe0a22b183bd69e465faa8b115b5731525b5",
+      "alr-grade-0.1.schema.json": "37e421ad759598a2207f0f46c9601595acac0e7dd8511c7d939f865b5efc56e3",
+      "alr-plan-0.1.schema.json": "f67a78e4da3886cd1b4ef2d0e95a53a07f300773c096f439ac2e4df800daf732",
+      "alr-session-0.1.schema.json": "c4bf905eac2488091be8212d28f31cc2e233b031ff45acb4c3bd654d79cfe737",
+      "alr-tag-0.1.schema.json": "75943063b72cfa6a78a9b1349f1c91730e6b20bf9516144271f04557e9a3d0a1"
+    },
+    "sums_verified": false,
+    "tools": {
+      "totals.py": "1ebfce3b3848ff39f49943ea54246774686d10d1036c48d7b6cd0489d81955f7",
+      "validate.py": "f8731484ca7237bc9df3ca5bf802bc8a54109eee5ace921afa61054dca6ef33b"
+    },
+    "version": "0.1"
+  },
+  "sweeps": {
+    "bytes_scanned": 8424772,
+    "canary_subtracted": 17,
+    "canary_values": 43452,
+    "files": 9,
+    "findings": 0,
+    "lines_scanned": 10965,
+    "literals": 35,
+    "marker_list_version": "5.c1",
+    "rules": 52,
+    "sweep_version": "1"
+  },
+  "validator": {
+    "invalid": 0,
+    "lineage_flags": 0,
+    "valid": 10612
+  },
+  "watermarks": {
+    "alr": 89354,
+    "alr_corrections": 1052,
+    "alr_tag_changes": 0,
+    "alr_tag_reattributions": 626,
+    "alr_tags": 54580,
+    "cost_corrections": 527,
+    "events": 37603,
+    "grade_events": 4638,
+    "machine_events": 62164
+  }
+}
